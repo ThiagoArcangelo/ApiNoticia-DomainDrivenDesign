@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../../../../../../../../Projetos/CursosDotNet/DevNetCore/ApiDDD/ApiDDD.API/ApiDDD.API.csproj" />
+  <Project Path="../../../../../../../../Projetos/CursosDotNet/DevNetCore/ApiDDD/ApiDDD.Application/ApiDDD.Application.csproj" />
+  <Project Path="../../../../../../../../Projetos/CursosDotNet/DevNetCore/ApiDDD/ApiDDD.Domain/ApiDDD.Domain.csproj" />
+  <Project Path="../../../../../../../../Projetos/CursosDotNet/DevNetCore/ApiDDD/ApiDDD.Infrastructure/ApiDDD.Infrastructure.csproj" />
+  <Project Path="../../../../../../../../Projetos/CursosDotNet/DevNetCore/ApiDDD/Entitdades/ApiDDD.Entities.csproj" />
+</Solution>

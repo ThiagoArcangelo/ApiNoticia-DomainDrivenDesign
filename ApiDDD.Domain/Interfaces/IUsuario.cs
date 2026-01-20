@@ -1,0 +1,5 @@
+﻿namespace ApiDDD.Domain.Interfaces;
+public interface IUsuario
+{
+    Task<bool> AdicionarUsuario(string email, string senha, int idade, string celular);
+}
