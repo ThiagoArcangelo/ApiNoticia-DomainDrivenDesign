@@ -3,13 +3,9 @@ using ApiDDD.Entities.Entities;
 using ApiDDD.Infrastructure.Configuracoes;
 using ApiDDD.Infrastructure.Repositories.Generics;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ApiDDD.Infrastructure.Repositories;
+
 public class RepositorioUsuario : RepositorieGeneric<ApplicationUser>, IUsuario
 {
     private readonly DbContextOptions<Context> _optionsBuilder;
@@ -41,9 +37,25 @@ public class RepositorioUsuario : RepositorieGeneric<ApplicationUser>, IUsuario
         }
         catch (Exception ex)
         {
-
             throw new Exception(ex.Message);
-        }        
+        }
+    }
 
+    public async Task<bool> ExisteUsuario(string email, string senha)
+    {
+        try
+        {
+            using (var data = new Context(_optionsBuilder))
+            {
+                return await data.ApplicationUsers.
+                    Where(u => u.Email == email && u.PasswordHash == senha)
+                    .AsNoTracking()
+                    .AnyAsync();
+            }
+        }
+        catch (Exception)
+        {
+            return false;
+        }
     }
 }

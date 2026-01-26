@@ -14,4 +14,11 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ApiDDD.Application\ApiDDD.Application.csproj" />
+    <ProjectReference Include="..\ApiDDD.Domain\ApiDDD.Domain.csproj" />
+    <ProjectReference Include="..\ApiDDD.Infrastructure\ApiDDD.Infrastructure.csproj" />
+    <ProjectReference Include="..\Entitdades\ApiDDD.Entities.csproj" />
+  </ItemGroup>
+
 </Project>

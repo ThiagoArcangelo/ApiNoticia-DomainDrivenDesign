@@ -1,3 +1,14 @@
+using ApiDDD.Application.Aplicacoes;
+using ApiDDD.Application.Interfaces;
+using ApiDDD.Domain.Interfaces;
+using ApiDDD.Domain.Interfaces.Generics;
+using ApiDDD.Domain.Interfaces.InterfacesServicos;
+using ApiDDD.Domain.Services;
+using ApiDDD.Entities.Entities;
+using ApiDDD.Infrastructure.Configuracoes;
+using ApiDDD.Infrastructure.Repositories;
+using ApiDDD.Infrastructure.Repositories.Generics;
+using Microsoft.EntityFrameworkCore;
 
 namespace ApiDDD.API;
 
@@ -6,6 +17,23 @@ public class Program
     public static void Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+
+        builder.Services.AddDbContext<Context>(options =>
+            options.UseSqlServer("DefaultConnection"));
+        builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false)
+                .AddEntityFrameworkStores<Context>();
+
+        // INTERFACE E REPOSITORIO - INJEÇÃO DE DEPENDÊNCIA
+        builder.Services.AddSingleton(typeof(IGenerics<>), typeof(RepositorieGeneric<>));
+        builder.Services.AddSingleton<INoticia, RepositorioNoticia>();
+        builder.Services.AddSingleton<IUsuario, RepositorioUsuario>();
+
+        // INTERFACE E SERVIÇOS DOMINIO - INJEÇÃO DE DEPENDÊNCIA
+        builder.Services.AddSingleton<IServiceNoticias, ServicoNoticia>();
+
+        // INTERFACE E REPOSITORIO APLICAÇÃO - INJEÇÃO DE DEPENDÊNCIA
+        builder.Services.AddSingleton<IAplicacaoUsuario, AplicacaoUsuario>();
+        builder.Services.AddSingleton<IAplicacaoNoticia, AplicacaoNoticia>();
 
         // Add services to the container.
 
@@ -26,7 +54,6 @@ public class Program
         app.UseHttpsRedirection();
 
         app.UseAuthorization();
-
 
         app.MapControllers();
 
