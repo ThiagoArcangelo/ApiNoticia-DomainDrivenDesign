@@ -1,3 +1,4 @@
+using ApiDDD.API.Token;
 using ApiDDD.Application.Aplicacoes;
 using ApiDDD.Application.Interfaces;
 using ApiDDD.Domain.Interfaces;
@@ -8,7 +9,9 @@ using ApiDDD.Entities.Entities;
 using ApiDDD.Infrastructure.Configuracoes;
 using ApiDDD.Infrastructure.Repositories;
 using ApiDDD.Infrastructure.Repositories.Generics;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 
 namespace ApiDDD.API;
 
@@ -34,6 +37,36 @@ public class Program
         // INTERFACE E REPOSITORIO APLICAÇÃO - INJEÇÃO DE DEPENDÊNCIA
         builder.Services.AddSingleton<IAplicacaoUsuario, AplicacaoUsuario>();
         builder.Services.AddSingleton<IAplicacaoNoticia, AplicacaoNoticia>();
+
+        builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+       .AddJwtBearer(option =>
+       {
+           option.TokenValidationParameters = new TokenValidationParameters
+           {
+               ValidateIssuer = false,
+               ValidateAudience = false,
+               ValidateLifetime = true,
+               ValidateIssuerSigningKey = true,
+
+               ValidIssuer = "Teste.Securiry.Bearer",
+               ValidAudience = "Teste.Securiry.Bearer",
+               IssuerSigningKey = JwtSecurityKey.Create("")
+           };
+
+           option.Events = new JwtBearerEvents
+           {
+               OnAuthenticationFailed = context =>
+               {
+                   Console.WriteLine("OnAuthenticationFailed: " + context.Exception.Message);
+                   return Task.CompletedTask;
+               },
+               OnTokenValidated = context =>
+               {
+                   Console.WriteLine("OnTokenValidated: " + context.SecurityToken);
+                   return Task.CompletedTask;
+               }
+           };
+       });
 
         // Add services to the container.
 
