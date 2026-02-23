@@ -1,3 +1,4 @@
+using ApiDDD.API.Suporte;
 using ApiDDD.API.Token;
 using ApiDDD.Application.Aplicacoes;
 using ApiDDD.Application.Interfaces;
@@ -12,6 +13,7 @@ using ApiDDD.Infrastructure.Repositories.Generics;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 
 namespace ApiDDD.API;
 
@@ -21,8 +23,10 @@ public class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
+        var connection = builder.Configuration.GetConnectionString("DefaultConnection");
+
         builder.Services.AddDbContext<Context>(options =>
-            options.UseSqlServer("DefaultConnection"));
+            options.UseSqlServer(connection, x => x.MigrationsAssembly("ApiDDD.Infrastructure")));
         builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false)
                 .AddEntityFrameworkStores<Context>();
 
@@ -50,7 +54,7 @@ public class Program
 
                ValidIssuer = "Teste.Securiry.Bearer",
                ValidAudience = "Teste.Securiry.Bearer",
-               IssuerSigningKey = JwtSecurityKey.Create("")
+               IssuerSigningKey = JwtSecurityKey.Create(Utils.ChaveSecreta)
            };
 
            option.Events = new JwtBearerEvents
@@ -73,7 +77,25 @@ public class Program
         builder.Services.AddControllers();
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         builder.Services.AddEndpointsApiExplorer();
-        builder.Services.AddSwaggerGen();
+
+        // Sem configuração de Autenticação no Swagger
+        //builder.Services.AddSwaggerGen();
+
+        // Autenticação no Swagger
+        builder.Services.AddSwaggerGen(c =>
+        {
+            c.SwaggerDoc("v1", new OpenApiInfo { Title = "APINoticias", Version = "v1" });
+
+            c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+            {
+                Description = "Bearer Authentication.",
+                Name = "Authorization",
+                In = ParameterLocation.Header,
+                Type = SecuritySchemeType.ApiKey,
+                Scheme = "Bearer",
+                BearerFormat = "JWT",
+            });
+        });
 
         var app = builder.Build();
 
@@ -81,7 +103,7 @@ public class Program
         if (app.Environment.IsDevelopment())
         {
             app.UseSwagger();
-            app.UseSwaggerUI();
+            app.UseSwaggerUI();            
         }
 
         app.UseHttpsRedirection();

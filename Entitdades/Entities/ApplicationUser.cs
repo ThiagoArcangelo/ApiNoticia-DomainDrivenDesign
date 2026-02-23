@@ -15,5 +15,5 @@ public class ApplicationUser : IdentityUser
     [Column("USR_CLULAR")]
     public string Celular { get; set; }
     [Column("USR_TIPO")]
-    public TipoUsuario? MyProperty { get; set; }
+    public TipoUsuario? Tipo { get; set; }
 }

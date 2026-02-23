@@ -13,7 +13,6 @@ public class TokenJwtBuilder
     private Dictionary<string, string> claims = new Dictionary<string, string>();
     private int expiryInMinutes = 5;
 
-
     public TokenJwtBuilder AddSecurityKey(SecurityKey securityKey)
     {
         this.securityKey = securityKey;
@@ -56,7 +55,6 @@ public class TokenJwtBuilder
         return this;
     }
 
-
     private void EnsureArguments()
     {
         if (this.securityKey == null)
@@ -77,10 +75,10 @@ public class TokenJwtBuilder
         EnsureArguments();
 
         var claims = new List<Claim>
-            {
-                new Claim(JwtRegisteredClaimNames.Sub,this.subject),
-                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
-            }.Union(this.claims.Select(item => new Claim(item.Key, item.Value)));
+        {
+            new Claim(JwtRegisteredClaimNames.Sub,this.subject),
+            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+        }.Union(this.claims.Select(item => new Claim(item.Key, item.Value)));
 
         var token = new JwtSecurityToken(
             issuer: this.issuer,
@@ -94,6 +92,5 @@ public class TokenJwtBuilder
             );
 
         return new TokenJWT(token);
-
     }
 }

@@ -1,5 +1,6 @@
 ﻿using ApiDDD.Domain.Interfaces;
 using ApiDDD.Entities.Entities;
+using ApiDDD.Entities.Enums;
 using ApiDDD.Infrastructure.Configuracoes;
 using ApiDDD.Infrastructure.Repositories.Generics;
 using Microsoft.EntityFrameworkCore;
@@ -27,7 +28,8 @@ public class RepositorioUsuario : RepositorieGeneric<ApplicationUser>, IUsuario
                 Email = email,
                 PasswordHash = senha,
                 Idade = idade,
-                Celular = celular
+                Celular = celular,
+                Tipo = TipoUsuario.Comum
             });
 
             if (await data.SaveChangesAsync() > 0)
@@ -56,6 +58,26 @@ public class RepositorioUsuario : RepositorieGeneric<ApplicationUser>, IUsuario
         catch (Exception)
         {
             return false;
+        }
+    }
+
+    public async Task<string> RetornaIdUsuario(string email)
+    {
+        try
+        {
+            using (var data = new Context(_optionsBuilder))
+            {
+                var usuario = await data.ApplicationUsers.
+                    Where(u => u.Email.Equals(email))
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync();
+
+                return usuario.Id;
+            }
+        }
+        catch (Exception)
+        {
+            return string.Empty;
         }
     }
 }

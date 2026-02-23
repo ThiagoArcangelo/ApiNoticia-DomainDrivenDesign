@@ -17,7 +17,7 @@ public class Notifica
 
     [NotMapped]
     public List<Notifica> Notificacoes { get; set; }
-
+     
     /// <summary>
     /// Valida a propriedade string
     /// </summary>

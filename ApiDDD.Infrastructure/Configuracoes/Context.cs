@@ -36,7 +36,8 @@ public class Context : IdentityDbContext<ApplicationUser>
     // Método de string de conexão
     public string ObterStringConexao()
     {
-        string strCon = "Server=localhost;Initial Catalog=API_DDD;Database=master;User Id=sa;Password=sqlserver;TrustServerCertificate=True;";
+        //string strCon = "Server=localhost;Initial Catalog=API_DDD;Database=master;User Id=sa;Password=sqlserver;TrustServerCertificate=True;";
+        string strCon = "Server=THIAGOPC\\EXPRESSSQL;Initial Catalog=AULA_API_DDD_2021;Integrated Security=False;User ID=sa;Password=sqlserver;Connect Timeout=15;Encrypt=False;TrustServerCertificate=False"; 
 
         return strCon;
     }
